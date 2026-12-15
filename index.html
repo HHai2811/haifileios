@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HaifileIOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0307;--violet:#dc2626;--indigo:#9f1239;--cyan:#fb7185;--ink:#fff1f2;--muted:#c4a3a8;--glass:rgba(40,8,14,.55);--line:rgba(248,113,113,.24)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.5;min-height:100vh;
+background-image:radial-gradient(ellipse 65% 50% at 85% 5%,rgba(225,29,72,.36),transparent 70%),radial-gradient(ellipse 60% 55% at 5% 95%,rgba(185,28,28,.32),transparent 70%),radial-gradient(ellipse 45% 35% at 50% 50%,rgba(251,113,133,.08),transparent 70%);
+background-attachment:fixed}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);font-weight:800;margin:0;letter-spacing:-.02em;text-align:center;
+background:linear-gradient(90deg,#fecdd3,#f87171 50%,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 0 18px rgba(239,68,68,.55))}
+.sub{text-align:center;color:var(--muted);margin:6px 0 28px}
+.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+input[type=search]{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--ink);font:inherit;backdrop-filter:blur(10px)}
+input::placeholder{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tab{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:6px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.tab[aria-pressed=true]{background:linear-gradient(90deg,var(--violet),var(--indigo));border-color:transparent}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.list{display:grid;gap:12px}
+.app{display:flex;gap:14px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(12px)}
+.icon{flex:none;width:60px;height:60px;border-radius:15px;background:linear-gradient(135deg,var(--violet),var(--indigo));display:grid;place-items:center;font-weight:800;font-size:1.5rem;overflow:hidden}
+.icon img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}
+.name{font-size:1rem;font-weight:700;margin:0}
+.desc{margin:2px 0 4px;color:var(--muted);font-size:.9rem}
+.meta{font-size:.8rem;color:var(--cyan)}
+.btns{display:flex;flex-direction:column;gap:6px}
+.btn{display:inline-block;text-align:center;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:.9rem;color:#fff;background:linear-gradient(90deg,var(--violet),var(--indigo))}
+.btn.alt{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+.guide{margin-top:32px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(12px);color:var(--muted);font-size:.9rem}
+.guide h2{margin:0 0 8px;font-size:1rem;color:var(--ink)}
+.guide ul{margin:0;padding-left:18px}
+@media (max-width:480px){.app{flex-wrap:wrap}.btns{flex-direction:row;width:100%}.btn{flex:1}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <h1>HaifileIOS</h1>
+  <p class="sub">Kho chia sẻ file IPA cho iPhone</p>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Tìm ứng dụng..." aria-label="Tìm ứng dụng">
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="list" id="list"></div>
+  <section class="guide">
+    <h2>Cách cài file IPA</h2>
+    <ul>
+      <li>AltStore hoặc Sideloadly: tải IPA về máy tính, kết nối iPhone rồi cài qua phần mềm.</li>
+      <li>TrollStore: mở file IPA bằng TrollStore trên iPhone được hỗ trợ.</li>
+      <li>Nút "Cài trực tiếp" chỉ hiện với app đã có chứng chỉ ký hợp lệ.</li>
+    </ul>
+  </section>
+</div>
+<script>
+/* ====== CHỈNH DANH SÁCH APP Ở ĐÂY ======
+   name: tên app | desc: mô tả ngắn | version: phiên bản | size: dung lượng
+   category: danh mục | icon: link ảnh icon (để trống sẽ dùng chữ cái đầu)
+   ipa: link tải file .ipa (nên dùng GitHub Releases)
+   install: (không bắt buộc) link itms-services://?action=download-manifest&url=https://.../manifest.plist
+   Muốn thêm app: sao chép một dòng {...}, nhớ có dấu phẩy giữa các dòng. */
+const APPS = [
+  {name:"Ứng dụng mẫu 1", desc:"Mô tả ngắn về ứng dụng này.", version:"1.0.0", size:"25 MB", category:"Tiện ích", icon:"", ipa:"https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app1.ipa", install:""},
+  {name:"Ứng dụng mẫu 2", desc:"Thay thông tin này bằng app của bạn.", version:"2.3.1", size:"58 MB", category:"Trò chơi", icon:"", ipa:"https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app2.ipa", install:""},
+  {name:"Ứng dụng mẫu 3", desc:"Thêm bao nhiêu app tùy ý.", version:"0.9.5", size:"12 MB", category:"Tiện ích", icon:"", ipa:"https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app3.ipa", install:""}
+];
+/* ====== HẾT PHẦN CHỈNH ====== */
+
+const list=document.getElementById("list"),tabs=document.getElementById("tabs"),q=document.getElementById("q");
+let cat="Tất cả";
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function drawTabs(){
+  const cats=["Tất cả",...new Set(APPS.map(a=>a.category).filter(Boolean))];
+  tabs.innerHTML=cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function draw(){
+  const t=q.value.trim().toLowerCase();
+  const rows=APPS.filter(a=>(cat==="Tất cả"||a.category===cat)&&(a.name+" "+a.desc).toLowerCase().includes(t));
+  if(!rows.length){list.innerHTML='<div class="empty">Không tìm thấy ứng dụng phù hợp.</div>';return;}
+  list.innerHTML=rows.map(a=>`<article class="app">
+    <div class="icon">${a.icon?`<img src="${esc(a.icon)}" alt="">`:esc(a.name.charAt(0))}</div>
+    <div class="info"><h2 class="name">${esc(a.name)}</h2><p class="desc">${esc(a.desc)}</p><div class="meta">${esc(a.version)} • ${esc(a.size)}</div></div>
+    <div class="btns"><a class="btn" href="${esc(a.ipa)}" download>Tải IPA</a>${a.install?`<a class="btn alt" href="${esc(a.install)}">Cài trực tiếp</a>`:""}</div>
+  </article>`).join("");
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cat=b.dataset.c;drawTabs();draw();});
+q.addEventListener("input",draw);
+drawTabs();draw();
+
+/* ====== HIỆU ỨNG VŨ TRỤ & SAO BĂNG ====== */
+(function(){
+  const cv=document.getElementById("sky"),ctx=cv.getContext("2d");
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,stars=[],meteors=[],next=0;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function resize(){
+    const d=Math.min(devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    stars=Array.from({length:Math.round(W*H/9000)},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(.4,1.4),p:rnd(0,6.28),s:rnd(.5,2)}));
+  }
+  function spawn(){
+    const a=rnd(.45,.75); /* góc chéo: từ phải-trên xuống trái-dưới */
+    meteors.push({x:rnd(W*.3,W*1.1),y:rnd(-60,H*.35),vx:-Math.cos(a),vy:Math.sin(a),sp:rnd(9,16),len:rnd(110,240),life:0,max:rnd(55,90)});
+  }
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    for(const s of stars){
+      const o=calm?.6:.35+.65*Math.abs(Math.sin(t/1000*s.s+s.p));
+      ctx.globalAlpha=o;ctx.fillStyle="#ffe4e6";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(!calm){
+      if(t>next){spawn();if(Math.random()<.3)spawn();next=t+rnd(700,2400);}
+      meteors=meteors.filter(m=>m.life<m.max&&m.x>-300&&m.y<H+300);
+      for(const m of meteors){
+        m.x+=m.vx*m.sp;m.y+=m.vy*m.sp;m.life++;
+        const f=Math.min(1,m.life/8)*Math.min(1,(m.max-m.life)/20);
+        const tx=m.x-m.vx*m.len,ty=m.y-m.vy*m.len;
+        const g=ctx.createLinearGradient(m.x,m.y,tx,ty);
+        g.addColorStop(0,`rgba(255,255,255,${f})`);g.addColorStop(.25,`rgba(252,165,165,${.7*f})`);g.addColorStop(.6,`rgba(220,38,38,${.35*f})`);g.addColorStop(1,"rgba(239,68,68,0)");
+        ctx.strokeStyle=g;ctx.lineWidth=2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tx,ty);ctx.stroke();
+        ctx.fillStyle=`rgba(255,255,255,${f})`;ctx.shadowColor="#f87171";ctx.shadowBlur=12;ctx.beginPath();ctx.arc(m.x,m.y,2,0,6.28);ctx.fill();ctx.shadowBlur=0;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  addEventListener("resize",resize);resize();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
