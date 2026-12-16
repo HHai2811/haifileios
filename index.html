@@ -71,12 +71,11 @@ input::placeholder{color:var(--muted)}
    install: (không bắt buộc) link itms-services://?action=download-manifest&url=https://.../manifest.plist
    Muốn thêm app: sao chép một dòng {...}, nhớ có dấu phẩy giữa các dòng. */
 const APPS = [
-  {name:LocKet", desc:"Mở khóa tính năng quay chụp up ảnh,v.v....", version:"1.0.0", size:"1T=))", category:"Tiện ích", icon:"", ipa:sha256:15ce052146f21b83d0976d432fe3d3863638739df510a85776b1a69a3631d0ee
+  { name: "LocKet", desc: "Mở khóa tính năng quay chụp up ảnh,v.v....", version: "1.0.0", size: "1T=))", category: "Tiện ích", icon: "", ipa: "https://link4m.net/ryf3MyiR", install: "" },
   {name:"Ứng dụng mẫu 2", desc:"Thay thông tin này bằng app của bạn.", version:"2.3.1", size:"58 MB", category:"Trò chơi", icon:"", ipa:"https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app2.ipa", install:""},
   {name:"Ứng dụng mẫu 3", desc:"Thêm bao nhiêu app tùy ý.", version:"0.9.5", size:"12 MB", category:"Tiện ích", icon:"", ipa:"https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app3.ipa", install:""}
 ];
-/* ====== HẾT PHẦN CHỈNH ====== */
-
+/* ====== HẾT PHẦN CHỈNH ====== *
 const list=document.getElementById("list"),tabs=document.getElementById("tabs"),q=document.getElementById("q");
 let cat="Tất cả";
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
