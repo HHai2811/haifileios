@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HaifileIOS</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -29,14 +31,42 @@ body{
   background-attachment:fixed
 }
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 16px 56px}
-h1{
-  font-size:clamp(2.2rem,9vw,3.6rem);font-weight:800;margin:0;letter-spacing:-.02em;text-align:center;
-  background:linear-gradient(90deg,#fecdd3,#f87171 50%,#ef4444);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 18px rgba(239,68,68,.55))
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 16px 56px}
+
+/* ====== BANNER ĐẦU TRANG KIỂU MỜ DẦN SANG PHẢI ====== */
+.hero-banner{
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  padding:28px 24px;
+  margin-bottom:24px;
+  border:1.5px solid rgba(251,191,36,.65);
+  background:linear-gradient(120deg,#0b0608 0%,#1a090d 55%,#2b1307 100%);
+  box-shadow:0 0 28px rgba(251,191,36,.18),inset 0 0 24px rgba(245,158,11,.12);
 }
-.sub{text-align:center;color:var(--muted);margin:6px 0 28px}
+.hero-banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("logo.png") no-repeat right -10px center / auto 135%;
+  opacity:.88;
+  -webkit-mask-image:linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,.85) 35%, rgba(0,0,0,.25) 65%, rgba(0,0,0,0) 88%);
+  mask-image:linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,.85) 35%, rgba(0,0,0,.25) 65%, rgba(0,0,0,0) 88%);
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;
+  z-index:1;
+  max-width:70%;
+}
+h1{
+  font-size:clamp(2rem,8vw,3.2rem);font-weight:800;margin:0;letter-spacing:-.02em;text-align:left;
+  background:linear-gradient(90deg,#fef08a,#fb923c 45%,#f43f5e);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(251,146,60,.45))
+}
+.sub{text-align:left;color:#f3d7db;margin:6px 0 0;font-size:1rem}
+
 .tools{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
 input[type=search]{
   width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;
@@ -149,6 +179,8 @@ input::placeholder{color:var(--muted)}
   50%{transform:scale(1.24);opacity:1}
 }
 @media (max-width:480px){
+  .hero-banner{padding:22px 16px}
+  .hero-content{max-width:80%}
   .app{flex-wrap:wrap}
   .btns{flex-direction:row;width:100%}
   .btn{flex:1}
@@ -158,8 +190,13 @@ input::placeholder{color:var(--muted)}
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
-  <h1>HaifileIOS</h1>
-  <p class="sub">Kho chia sẻ file IPA cho iPhone</p>
+  <header class="hero-banner">
+    <div class="hero-content">
+      <h1>HaifileIOS</h1>
+      <p class="sub">Kho chia sẻ file IPA cho iPhone</p>
+    </div>
+  </header>
+
   <div class="tools">
     <input type="search" id="q" placeholder="Tìm ứng dụng..." aria-label="Tìm ứng dụng">
     <div class="tabs" id="tabs"></div>
