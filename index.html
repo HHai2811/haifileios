@@ -7,136 +7,315 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0307;--violet:#dc2626;--indigo:#9f1239;--cyan:#fb7185;--ink:#fff1f2;--muted:#c4a3a8;--glass:rgba(40,8,14,.55);--line:rgba(248,113,113,.24)}
+:root{
+  --bg:#0a0307;
+  --violet:#dc2626;
+  --indigo:#9f1239;
+  --cyan:#fb7185;
+  --ink:#fff1f2;
+  --muted:#c4a3a8;
+  --glass:rgba(40,8,14,.55);
+  --line:rgba(248,113,113,.24)
+}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.5;min-height:100vh;
-background-image:radial-gradient(ellipse 65% 50% at 85% 5%,rgba(225,29,72,.36),transparent 70%),radial-gradient(ellipse 60% 55% at 5% 95%,rgba(185,28,28,.32),transparent 70%),radial-gradient(ellipse 45% 35% at 50% 50%,rgba(251,113,133,.08),transparent 70%);
-background-attachment:fixed}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.5;min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 85% 5%,rgba(225,29,72,.36),transparent 70%),
+    radial-gradient(ellipse 60% 55% at 5% 95%,rgba(185,28,28,.32),transparent 70%),
+    radial-gradient(ellipse 45% 35% at 50% 50%,rgba(251,113,133,.08),transparent 70%);
+  background-attachment:fixed
+}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 16px 56px}
-h1{font-size:clamp(2.2rem,9vw,3.6rem);font-weight:800;margin:0;letter-spacing:-.02em;text-align:center;
-background:linear-gradient(90deg,#fecdd3,#f87171 50%,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;
-filter:drop-shadow(0 0 18px rgba(239,68,68,.55))}
+h1{
+  font-size:clamp(2.2rem,9vw,3.6rem);font-weight:800;margin:0;letter-spacing:-.02em;text-align:center;
+  background:linear-gradient(90deg,#fecdd3,#f87171 50%,#ef4444);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(239,68,68,.55))
+}
 .sub{text-align:center;color:var(--muted);margin:6px 0 28px}
 .tools{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
-input[type=search]{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--ink);font:inherit;backdrop-filter:blur(10px)}
+input[type=search]{
+  width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;
+  background:var(--glass);color:var(--ink);font:inherit;backdrop-filter:blur(10px)
+}
 input::placeholder{color:var(--muted)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.tab{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:6px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.tab{
+  border:1px solid var(--line);background:var(--glass);color:var(--ink);
+  padding:6px 16px;border-radius:999px;font:inherit;cursor:pointer
+}
 .tab[aria-pressed=true]{background:linear-gradient(90deg,var(--violet),var(--indigo));border-color:transparent}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .list{display:grid;gap:12px}
-.app{display:flex;gap:14px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(12px)}
-.icon{flex:none;width:60px;height:60px;border-radius:15px;background:linear-gradient(135deg,var(--violet),var(--indigo));display:grid;place-items:center;font-weight:800;font-size:1.5rem;overflow:hidden}
+.app{
+  display:flex;gap:14px;align-items:center;background:var(--glass);
+  border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(12px)
+}
+.icon{
+  flex:none;width:60px;height:60px;border-radius:15px;
+  background:linear-gradient(135deg,var(--violet),var(--indigo));
+  display:grid;place-items:center;font-weight:800;font-size:1.5rem;overflow:hidden
+}
 .icon img{width:100%;height:100%;object-fit:cover}
 .info{flex:1;min-width:0}
 .name{font-size:1rem;font-weight:700;margin:0}
 .desc{margin:2px 0 4px;color:var(--muted);font-size:.9rem}
 .meta{font-size:.8rem;color:var(--cyan)}
 .btns{display:flex;flex-direction:column;gap:6px}
-.btn{display:inline-block;text-align:center;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:.9rem;color:#fff;background:linear-gradient(90deg,var(--violet),var(--indigo))}
+.btn{
+  display:inline-block;text-align:center;text-decoration:none;padding:8px 16px;
+  border-radius:999px;font-weight:500;font-size:.9rem;color:#fff;
+  background:linear-gradient(90deg,var(--violet),var(--indigo))
+}
 .btn.alt{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}
 .empty{text-align:center;color:var(--muted);padding:32px 0}
-.guide{position:relative;overflow:hidden;margin-top:32px;padding:22px 20px;border:1px solid rgba(167,139,250,.48);border-radius:18px;background:radial-gradient(ellipse at 18% 15%,rgba(124,58,237,.42),transparent 60%),radial-gradient(ellipse at 85% 85%,rgba(37,99,235,.38),transparent 60%),linear-gradient(145deg,#05040d 0%,#130b2e 52%,#071530 100%);box-shadow:0 0 32px rgba(109,40,217,.36),inset 0 0 26px rgba(59,130,246,.18);color:#ede9fe;font-size:.96rem}
-.guide::before,.guide::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.8px 1.8px at 10% 22%,#fff 99%,transparent),radial-gradient(1.3px 1.3px at 26% 74%,#c4b5fd 99%,transparent),radial-gradient(2.2px 2.2px at 44% 16%,#93c5fd 99%,transparent),radial-gradient(1.5px 1.5px at 62% 64%,#fff 99%,transparent),radial-gradient(2px 2px at 80% 26%,#ddd6fe 99%,transparent),radial-gradient(1.5px 1.5px at 92% 76%,#bfdbfe 99%,transparent);animation:starTwinkle 2.1s ease-in-out infinite alternate}
-.guide::after{background-image:radial-gradient(1.5px 1.5px at 16% 58%,#93c5fd 99%,transparent),radial-gradient(2px 2px at 36% 34%,#fff 99%,transparent),radial-gradient(1.3px 1.3px at 58% 86%,#c4b5fd 99%,transparent),radial-gradient(1.8px 1.8px at 73% 44%,#fff 99%,transparent),radial-gradient(1.4px 1.4px at 87% 14%,#a5b4fc 99%,transparent);animation-delay:1.05s}
+
+/* ====== BẢNG BẦU TRỜI SAO ĐEN ÁNH TÍM XANH ====== */
+.guide{
+  position:relative;overflow:hidden;margin-top:32px;padding:22px 20px;
+  border:1px solid rgba(167,139,250,.48);border-radius:18px;
+  background:
+    radial-gradient(ellipse at 18% 15%,rgba(124,58,237,.42),transparent 60%),
+    radial-gradient(ellipse at 85% 85%,rgba(37,99,235,.38),transparent 60%),
+    linear-gradient(145deg,#05040d 0%,#130b2e 52%,#071530 100%);
+  box-shadow:0 0 32px rgba(109,40,217,.36),inset 0 0 26px rgba(59,130,246,.18);
+  color:#ede9fe;font-size:.96rem
+}
+.guide::before,.guide::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.8px 1.8px at 10% 22%,#fff 99%,transparent),
+    radial-gradient(1.3px 1.3px at 26% 74%,#c4b5fd 99%,transparent),
+    radial-gradient(2.2px 2.2px at 44% 16%,#93c5fd 99%,transparent),
+    radial-gradient(1.5px 1.5px at 62% 64%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 80% 26%,#ddd6fe 99%,transparent),
+    radial-gradient(1.5px 1.5px at 92% 76%,#bfdbfe 99%,transparent),
+    radial-gradient(1.3px 1.3px at 52% 48%,#fff 99%,transparent);
+  animation:starTwinkle 2.1s ease-in-out infinite alternate
+}
+.guide::after{
+  background-image:
+    radial-gradient(1.5px 1.5px at 16% 58%,#93c5fd 99%,transparent),
+    radial-gradient(2px 2px at 36% 34%,#fff 99%,transparent),
+    radial-gradient(1.3px 1.3px at 58% 86%,#c4b5fd 99%,transparent),
+    radial-gradient(1.8px 1.8px at 73% 44%,#fff 99%,transparent),
+    radial-gradient(1.4px 1.4px at 87% 14%,#a5b4fc 99%,transparent),
+    radial-gradient(1.6px 1.6px at 31% 88%,#e0e7ff 99%,transparent);
+  animation-delay:1.05s
+}
 .guide h2,.guide ul{position:relative;z-index:1}
-.guide h2{margin:0 0 12px;font-size:1.12rem;font-weight:800;background:linear-gradient(90deg,#f5d0fe,#c4b5fd,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.guide h2{
+  margin:0 0 12px;font-size:1.12rem;font-weight:800;
+  background:linear-gradient(90deg,#f5d0fe,#c4b5fd,#93c5fd);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
 .guide ul{margin:0;padding-left:18px;display:grid;gap:10px}
-.zun-sparkle{font-weight:800;background:linear-gradient(90deg,#fff,#e9d5ff,#93c5fd,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(196,181,253,.95));animation:zunGlow 2.4s linear infinite}
-.bowl-icon,.sparkle-heart{display:inline-block;margin-left:5px;color:#fff;-webkit-text-fill-color:initial}
-.bowl-icon{filter:drop-shadow(0 0 7px rgba(251,191,36,.85))}
-.sparkle-heart{filter:drop-shadow(0 0 7px rgba(244,114,182,.95));animation:heartPulse 1.3s ease-in-out infinite}
-.tiktok-link{display:inline-flex;align-items:center;margin-left:6px;padding:2px 10px;border-radius:999px;font-size:.84rem;font-weight:700;text-decoration:none;color:#f5d0fe;background:rgba(139,92,246,.24);border:1px solid rgba(196,181,253,.45);box-shadow:0 0 10px rgba(139,92,246,.3)}
+.zun-sparkle{
+  font-weight:800;
+  background:linear-gradient(90deg,#fff,#e9d5ff,#93c5fd,#fff);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 8px rgba(196,181,253,.95));
+  animation:zunGlow 2.4s linear infinite
+}
+.bowl-icon{
+  display:inline-block;margin-left:4px;
+  color:#fff;-webkit-text-fill-color:initial;
+  filter:drop-shadow(0 0 7px rgba(251,191,36,.85))
+}
+.tiktok-link{
+  display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 10px;
+  border-radius:999px;font-size:.84rem;font-weight:700;text-decoration:none;
+  color:#f5d0fe;background:rgba(139,92,246,.24);
+  border:1px solid rgba(196,181,253,.45);
+  box-shadow:0 0 10px rgba(139,92,246,.3);
+  transition:transform .15s ease,background .15s ease
+}
+.tiktok-link:hover{background:rgba(139,92,246,.42);transform:translateY(-1px)}
+.sparkle-heart{
+  display:inline-block;margin-left:5px;
+  color:#fff;-webkit-text-fill-color:initial;
+  filter:drop-shadow(0 0 7px rgba(244,114,182,.95));
+  animation:heartPulse 1.3s ease-in-out infinite
+}
 @keyframes starTwinkle{0%{opacity:.22}100%{opacity:1}}
 @keyframes zunGlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-@keyframes heartPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.24);opacity:1}}
-@media (max-width:480px){.app{flex-wrap:wrap}.btns{flex-direction:row;width:100%}.btn{flex:1}}
+@keyframes heartPulse{
+  0%,100%{transform:scale(1);opacity:.85}
+  50%{transform:scale(1.24);opacity:1}
+}
+@media (max-width:480px){
+  .app{flex-wrap:wrap}
+  .btns{flex-direction:row;width:100%}
+  .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <h1>HaifileIOS</h1>
+  <p class="sub">Kho chia sẻ file IPA cho iPhone</p>
+  <div class="tools">
     <input type="search" id="q" placeholder="Tìm ứng dụng..." aria-label="Tìm ứng dụng">
     <div class="tabs" id="tabs"></div>
   </div>
   <div class="list" id="list"></div>
- <section class="guide">
-  <h2>Giúp <span class="zun-sparkle">zun₊͛໒꒱</span> có tiền ăn bún chả ngolll <span class="bowl-icon">🍜</span> <span class="sparkle-heart">💖</span></h2>
-  <ul>
-    <li><span class="zun-sparkle">zun₊͛໒꒱</span> xin 1 follower, tim, và chia sẻ <a class="tiktok-link" href="https://www.tiktok.com/@haifileios?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok @haifileios</a> <span class="sparkle-heart">💖</span></li>
-    <li>Mời <span class="zun-sparkle">zun₊͛໒꒱</span> tô bún =)) <strong>2811200755 MB</strong> <span class="sparkle-heart">💖</span></li>
-  </ul>
-</section>
+
+  <section class="guide">
+    <h2>
+      Giúp <span class="zun-sparkle">zun₊͛໒꒱</span> có tiền ăn bún chả ngolll
+      <span class="bowl-icon" title="Bún chả">🍜</span>
+      <span class="sparkle-heart">💖</span>
+    </h2>
+    <ul>
+      <li>
+        <span class="zun-sparkle">zun₊͛໒꒱</span> xin 1 follower, tim, và chia sẻ
+        <a class="tiktok-link" href="https://www.tiktok.com/@haifileios?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok @haifileios</a>
+        <span class="sparkle-heart">💖</span>
+      </li>
+      <li>
+        Mời <span class="zun-sparkle">zun₊͛໒꒱</span> tô bún =)) <strong>2811200755 MB</strong>
+        <span class="sparkle-heart">💖</span>
+      </li>
+    </ul>
+  </section>
 </div>
+
 <script>
-/* ====== CHỈNH DANH SÁCH APP Ở ĐÂY ======
-   name: tên app | desc: mô tả ngắn | version: phiên bản | size: dung lượng
-   category: danh mục | icon: link ảnh icon (để trống sẽ dùng chữ cái đầu)
-   ipa: link tải file .ipa (nên dùng GitHub Releases)
-   install: (không bắt buộc) link itms-services://?action=download-manifest&url=https://.../manifest.plist
-   Muốn thêm app: sao chép một dòng {...}, nhớ có dấu phẩy giữa các dòng. */
 const APPS = [
-  { name: "LocKet", desc: "Mở khóa tính năng quay chụp up ảnh,v.v....", version: "1.0.0", size: "1T=))", category: "Tiện ích", icon: "locket.png.jpg", ipa: "https://link4m.net/ryf3MyiR", install: "" },
-  {name:"Ứng dụng mẫu 2", desc:"Thay thông tin này bằng app của bạn.", version:"2.3.1", size:"58 MB", category:"Trò chơi", icon:"", ipa:"https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app2.ipa", install:""},
-  {name:"Ứng dụng mẫu 3", desc:"Thêm bao nhiêu app tùy ý.", version:"0.9.5", size:"12 MB", category:"Tiện ích", icon:"", ipa:"https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app3.ipa", install:""}
+  {
+    name: "LocKet",
+    desc: "Mở khóa tính năng quay chụp up ảnh,v.v....",
+    version: "1.0.0",
+    size: "1T=))",
+    category: "Tiện ích",
+    icon: "locket.png.jpg",
+    ipa: "https://link4m.net/ryf3MyiR",
+    install: ""
+  },
+  {
+    name: "Ứng dụng mẫu 2",
+    desc: "Thay thông tin này bằng app của bạn.",
+    version: "2.3.1",
+    size: "58 MB",
+    category: "Trò chơi",
+    icon: "",
+    ipa: "https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app2.ipa",
+    install: ""
+  },
+  {
+    name: "Ứng dụng mẫu 3",
+    desc: "Thêm bao nhiêu app tùy ý.",
+    version: "0.9.5",
+    size: "12 MB",
+    category: "Tiện ích",
+    icon: "",
+    ipa: "https://github.com/TEN-BAN/TEN-REPO/releases/download/v1.0/app3.ipa",
+    install: ""
+  }
 ];
-/* ====== HẾT PHẦN CHỈNH ====== */
-const list=document.getElementById("list"),tabs=document.getElementById("tabs"),q=document.getElementById("q");
-let cat="Tất cả";
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function drawTabs(){
-  const cats=["Tất cả",...new Set(APPS.map(a=>a.category).filter(Boolean))];
-  tabs.innerHTML=cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+
+const list = document.getElementById("list"),
+      tabs = document.getElementById("tabs"),
+      q = document.getElementById("q");
+let cat = "Tất cả";
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function drawTabs() {
+  const cats = ["Tất cả", ...new Set(APPS.map(a => a.category).filter(Boolean))];
+  tabs.innerHTML = cats.map(c => `<button class="tab" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 }
-function draw(){
-  const t=q.value.trim().toLowerCase();
-  const rows=APPS.filter(a=>(cat==="Tất cả"||a.category===cat)&&(a.name+" "+a.desc).toLowerCase().includes(t));
-  if(!rows.length){list.innerHTML='<div class="empty">Không tìm thấy ứng dụng phù hợp.</div>';return;}
-  list.innerHTML=rows.map(a=>`<article class="app">
-    <div class="icon">${a.icon?`<img src="${esc(a.icon)}" alt="">`:esc(a.name.charAt(0))}</div>
+
+function draw() {
+  const t = q.value.trim().toLowerCase();
+  const rows = APPS.filter(a => (cat === "Tất cả" || a.category === cat) && (a.name + " " + a.desc).toLowerCase().includes(t));
+  if (!rows.length) {
+    list.innerHTML = '<div class="empty">Không tìm thấy ứng dụng phù hợp.</div>';
+    return;
+  }
+  list.innerHTML = rows.map(a => `<article class="app">
+    <div class="icon">${a.icon ? `<img src="${esc(a.icon)}" alt="">` : esc(a.name.charAt(0))}</div>
     <div class="info"><h2 class="name">${esc(a.name)}</h2><p class="desc">${esc(a.desc)}</p><div class="meta">${esc(a.version)} • ${esc(a.size)}</div></div>
-    <div class="btns"><a class="btn" href="${esc(a.ipa)}" download>Tải IPA</a>${a.install?`<a class="btn alt" href="${esc(a.install)}">Cài trực tiếp</a>`:""}</div>
+    <div class="btns"><a class="btn" href="${esc(a.ipa)}" download>Tải IPA</a>${a.install ? `<a class="btn alt" href="${esc(a.install)}">Cài trực tiếp</a>` : ""}</div>
   </article>`).join("");
 }
-tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cat=b.dataset.c;drawTabs();draw();});
-q.addEventListener("input",draw);
-drawTabs();draw();
 
-/* ====== HIỆU ỨNG VŨ TRỤ & SAO BĂNG ====== */
-(function(){
-  const cv=document.getElementById("sky"),ctx=cv.getContext("2d");
-  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W,H,stars=[],meteors=[],next=0;
-  const rnd=(a,b)=>a+Math.random()*(b-a);
-  function resize(){
-    const d=Math.min(devicePixelRatio||1,2);
-    W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-    stars=Array.from({length:Math.round(W*H/9000)},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(.4,1.4),p:rnd(0,6.28),s:rnd(.5,2)}));
+tabs.addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if (!b) return;
+  cat = b.dataset.c;
+  drawTabs();
+  draw();
+});
+q.addEventListener("input", draw);
+drawTabs();
+draw();
+
+(function() {
+  const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, stars = [], meteors = [], next = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function resize() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    stars = Array.from({length: Math.round(W * H / 9000)}, () => ({
+      x: rnd(0, W), y: rnd(0, H), r: rnd(.4, 1.4), p: rnd(0, 6.28), s: rnd(.5, 2)
+    }));
   }
-  function spawn(){
-    const a=rnd(.45,.75); /* góc chéo: từ phải-trên xuống trái-dưới */
-    meteors.push({x:rnd(W*.3,W*1.1),y:rnd(-60,H*.35),vx:-Math.cos(a),vy:Math.sin(a),sp:rnd(9,16),len:rnd(110,240),life:0,max:rnd(55,90)});
+  function spawn() {
+    const a = rnd(.45, .75);
+    meteors.push({
+      x: rnd(W * .3, W * 1.1), y: rnd(-60, H * .35),
+      vx: -Math.cos(a), vy: Math.sin(a),
+      sp: rnd(9, 16), len: rnd(110, 240), life: 0, max: rnd(55, 90)
+    });
   }
-  function frame(t){
-    ctx.clearRect(0,0,W,H);
-    for(const s of stars){
-      const o=calm?.6:.35+.65*Math.abs(Math.sin(t/1000*s.s+s.p));
-      ctx.globalAlpha=o;ctx.fillStyle="#ffe4e6";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill();
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const o = calm ? .6 : .35 + .65 * Math.abs(Math.sin(t / 1000 * s.s + s.p));
+      ctx.globalAlpha = o;
+      ctx.fillStyle = "#ffe4e6";
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill();
     }
-    ctx.globalAlpha=1;
-    if(!calm){
-      if(t>next){spawn();if(Math.random()<.3)spawn();next=t+rnd(700,2400);}
-      meteors=meteors.filter(m=>m.life<m.max&&m.x>-300&&m.y<H+300);
-      for(const m of meteors){
-        m.x+=m.vx*m.sp;m.y+=m.vy*m.sp;m.life++;
-        const f=Math.min(1,m.life/8)*Math.min(1,(m.max-m.life)/20);
-        const tx=m.x-m.vx*m.len,ty=m.y-m.vy*m.len;
-        const g=ctx.createLinearGradient(m.x,m.y,tx,ty);
-        g.addColorStop(0,`rgba(255,255,255,${f})`);g.addColorStop(.25,`rgba(252,165,165,${.7*f})`);g.addColorStop(.6,`rgba(220,38,38,${.35*f})`);g.addColorStop(1,"rgba(239,68,68,0)");
-        ctx.strokeStyle=g;ctx.lineWidth=2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tx,ty);ctx.stroke();
-        ctx.fillStyle=`rgba(255,255,255,${f})`;ctx.shadowColor="#f87171";ctx.shadowBlur=12;ctx.beginPath();ctx.arc(m.x,m.y,2,0,6.28);ctx.fill();ctx.shadowBlur=0;
+    ctx.globalAlpha = 1;
+    if (!calm) {
+      if (t > next) {
+        spawn();
+        if (Math.random() < .3) spawn();
+        next = t + rnd(700, 2400);
+      }
+      meteors = meteors.filter(m => m.life < m.max && m.x > -300 && m.y < H + 300);
+      for (const m of meteors) {
+        m.x += m.vx * m.sp; m.y += m.vy * m.sp; m.life++;
+        const f = Math.min(1, m.life / 8) * Math.min(1, (m.max - m.life) / 20);
+        const tx = m.x - m.vx * m.len, ty = m.y - m.vy * m.len;
+        const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+        g.addColorStop(0, `rgba(255,255,255,${f})`);
+        g.addColorStop(.25, `rgba(252,165,165,${.7 * f})`);
+        g.addColorStop(.6, `rgba(220,38,38,${.35 * f})`);
+        g.addColorStop(1, "rgba(239,68,68,0)");
+        ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+        ctx.fillStyle = `rgba(255,255,255,${f})`;
+        ctx.shadowColor = "#f87171"; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(m.x, m.y, 2, 0, 6.28); ctx.fill();
+        ctx.shadowBlur = 0;
       }
     }
     requestAnimationFrame(frame);
   }
-  addEventListener("resize",resize);resize();requestAnimationFrame(frame);
+  addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
