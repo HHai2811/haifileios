@@ -38,30 +38,32 @@ input::placeholder{color:var(--muted)}
 .btn{display:inline-block;text-align:center;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:500;font-size:.9rem;color:#fff;background:linear-gradient(90deg,var(--violet),var(--indigo))}
 .btn.alt{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}
 .empty{text-align:center;color:var(--muted);padding:32px 0}
-.guide{margin-top:32px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--glass);backdrop-filter:blur(12px);color:var(--muted);font-size:.9rem}
-.guide h2{margin:0 0 8px;font-size:1rem;color:var(--ink)}
-.guide ul{margin:0;padding-left:18px}
+.guide{position:relative;overflow:hidden;margin-top:32px;padding:22px 20px;border:1px solid rgba(167,139,250,.48);border-radius:18px;background:radial-gradient(ellipse at 18% 15%,rgba(124,58,237,.42),transparent 60%),radial-gradient(ellipse at 85% 85%,rgba(37,99,235,.38),transparent 60%),linear-gradient(145deg,#05040d 0%,#130b2e 52%,#071530 100%);box-shadow:0 0 32px rgba(109,40,217,.36),inset 0 0 26px rgba(59,130,246,.18);color:#ede9fe;font-size:.96rem}
+.guide::before,.guide::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.8px 1.8px at 10% 22%,#fff 99%,transparent),radial-gradient(1.3px 1.3px at 26% 74%,#c4b5fd 99%,transparent),radial-gradient(2.2px 2.2px at 44% 16%,#93c5fd 99%,transparent),radial-gradient(1.5px 1.5px at 62% 64%,#fff 99%,transparent),radial-gradient(2px 2px at 80% 26%,#ddd6fe 99%,transparent),radial-gradient(1.5px 1.5px at 92% 76%,#bfdbfe 99%,transparent);animation:starTwinkle 2.1s ease-in-out infinite alternate}
+.guide::after{background-image:radial-gradient(1.5px 1.5px at 16% 58%,#93c5fd 99%,transparent),radial-gradient(2px 2px at 36% 34%,#fff 99%,transparent),radial-gradient(1.3px 1.3px at 58% 86%,#c4b5fd 99%,transparent),radial-gradient(1.8px 1.8px at 73% 44%,#fff 99%,transparent),radial-gradient(1.4px 1.4px at 87% 14%,#a5b4fc 99%,transparent);animation-delay:1.05s}
+.guide h2,.guide ul{position:relative;z-index:1}
+.guide h2{margin:0 0 12px;font-size:1.12rem;font-weight:800;background:linear-gradient(90deg,#f5d0fe,#c4b5fd,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.guide ul{margin:0;padding-left:18px;display:grid;gap:10px}
+.zun-sparkle{font-weight:800;background:linear-gradient(90deg,#fff,#e9d5ff,#93c5fd,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(196,181,253,.95));animation:zunGlow 2.4s linear infinite}
+.bowl-icon,.sparkle-heart{display:inline-block;margin-left:5px;color:#fff;-webkit-text-fill-color:initial}
+.bowl-icon{filter:drop-shadow(0 0 7px rgba(251,191,36,.85))}
+.sparkle-heart{filter:drop-shadow(0 0 7px rgba(244,114,182,.95));animation:heartPulse 1.3s ease-in-out infinite}
+.tiktok-link{display:inline-flex;align-items:center;margin-left:6px;padding:2px 10px;border-radius:999px;font-size:.84rem;font-weight:700;text-decoration:none;color:#f5d0fe;background:rgba(139,92,246,.24);border:1px solid rgba(196,181,253,.45);box-shadow:0 0 10px rgba(139,92,246,.3)}
+@keyframes starTwinkle{0%{opacity:.22}100%{opacity:1}}
+@keyframes zunGlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes heartPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.24);opacity:1}}
 @media (max-width:480px){.app{flex-wrap:wrap}.btns{flex-direction:row;width:100%}.btn{flex:1}}
-</style>
-</head>
-<body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="wrap">
-  <h1>HaifileIOS</h1>
-  <p class="sub">Kho chia sẻ file IPA cho iPhone</p>
-  <div class="tools">
     <input type="search" id="q" placeholder="Tìm ứng dụng..." aria-label="Tìm ứng dụng">
     <div class="tabs" id="tabs"></div>
   </div>
   <div class="list" id="list"></div>
-  <section class="guide">
-    <h2>Cách cài file IPA</h2>
-    <ul>
-      <li>AltStore hoặc Sideloadly: tải IPA về máy tính, kết nối iPhone rồi cài qua phần mềm.</li>
-      <li>TrollStore: mở file IPA bằng TrollStore trên iPhone được hỗ trợ.</li>
-      <li>Nút "Cài trực tiếp" chỉ hiện với app đã có chứng chỉ ký hợp lệ.</li>
-    </ul>
-  </section>
+ <section class="guide">
+  <h2>Giúp <span class="zun-sparkle">zun₊͛໒꒱</span> có tiền ăn bún chả ngolll <span class="bowl-icon">🍜</span> <span class="sparkle-heart">💖</span></h2>
+  <ul>
+    <li><span class="zun-sparkle">zun₊͛໒꒱</span> xin 1 follower, tim, và chia sẻ <a class="tiktok-link" href="https://www.tiktok.com/@haifileios?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok @haifileios</a> <span class="sparkle-heart">💖</span></li>
+    <li>Mời <span class="zun-sparkle">zun₊͛໒꒱</span> tô bún =)) <strong>2811200755 MB</strong> <span class="sparkle-heart">💖</span></li>
+  </ul>
+</section>
 </div>
 <script>
 /* ====== CHỈNH DANH SÁCH APP Ở ĐÂY ======
