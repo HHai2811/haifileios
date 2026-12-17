@@ -34,13 +34,17 @@ body{
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 16px 56px}
 
-/* ====== BANNER NỀN BANNER.WEBP ====== */
+/* ====== BANNER NỀN BANNER.WEBP + LOGO CĂN CHUẨN BÊN PHẢI ====== */
 .hero-banner{
   position:relative;
   overflow:hidden;
   border-radius:18px;
-  padding:28px 24px;
+  padding:22px 24px;
   margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
   border:1.5px solid rgba(251,191,36,.75);
   background:url("banner.webp") center / cover no-repeat;
   box-shadow:0 0 28px rgba(251,191,36,.22),inset 0 0 24px rgba(0,0,0,.18);
@@ -49,22 +53,34 @@ body{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,rgba(10,5,3,.72) 0%,rgba(10,5,3,.42) 55%,rgba(10,5,3,.08) 100%);
+  background:linear-gradient(90deg,rgba(10,5,3,.76) 0%,rgba(10,5,3,.42) 60%,rgba(10,5,3,.14) 100%);
   pointer-events:none;
 }
 .hero-content{
   position:relative;
   z-index:1;
-  max-width:65%;
+  flex:1;
+  min-width:0;
+}
+.hero-logo{
+  position:relative;
+  z-index:1;
+  flex:none;
+  width:96px;
+  height:96px;
+  object-fit:cover;
+  border-radius:20px;
+  border:1.5px solid rgba(251,191,36,.65);
+  box-shadow:0 6px 20px rgba(0,0,0,.45);
 }
 h1{
-  font-size:clamp(2rem,8vw,3.2rem);font-weight:800;margin:0;letter-spacing:-.02em;text-align:left;
+  font-size:clamp(1.85rem,7vw,3rem);font-weight:800;margin:0;letter-spacing:-.02em;text-align:left;
   background:linear-gradient(90deg,#fef08a,#fb923c 45%,#f43f5e);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 12px rgba(0,0,0,.65))
 }
 .sub{
-  text-align:left;color:#fff7ed;margin:6px 0 0;font-size:1rem;
+  text-align:left;color:#fff7ed;margin:6px 0 0;font-size:.98rem;
   text-shadow:0 1px 8px rgba(0,0,0,.85)
 }
 
@@ -180,8 +196,8 @@ input::placeholder{color:var(--muted)}
   50%{transform:scale(1.24);opacity:1}
 }
 @media (max-width:480px){
-  .hero-banner{padding:22px 16px}
-  .hero-content{max-width:80%}
+  .hero-banner{padding:18px 16px;gap:12px}
+  .hero-logo{width:76px;height:76px;border-radius:16px}
   .app{flex-wrap:wrap}
   .btns{flex-direction:row;width:100%}
   .btn{flex:1}
@@ -196,6 +212,7 @@ input::placeholder{color:var(--muted)}
       <h1>HaifileIOS</h1>
       <p class="sub">Kho chia sẻ file IPA cho iPhone</p>
     </div>
+    <img class="hero-logo" src="logo.png" alt="Logo HaifileIOS">
   </header>
 
   <div class="tools">
