@@ -438,17 +438,49 @@ draw();
     const audio = document.getElementById("bgMusic");
     const btn = document.getElementById("musicBtn");
     let playing = false;
+    let userPaused = false;
 
-    btn.addEventListener("click", () => {
-      if (!playing) {
-        audio.play().then(() => {
-          playing = true;
-          btn.textContent = "🔊";
-        }).catch(() => {});
-      } else {
+    const setUI = (on) => {
+      playing = on;
+      btn.textContent = on ? "🔊" : "🔇";
+    };
+
+    const tryPlay = () => {
+      if (userPaused || playing) return;
+      audio.play().then(() => {
+        setUI(true);
+        removeAutoEvents();
+      }).catch(() => {
+        // Bị trình duyệt chặn autoplay -> chờ người dùng chạm/bấm lần đầu
+      });
+    };
+
+    const onFirstInteract = () => tryPlay();
+    const removeAutoEvents = () => {
+      ["click", "touchstart", "keydown"].forEach(ev =>
+        window.removeEventListener(ev, onFirstInteract)
+      );
+    };
+
+    // 1) Thử tự phát ngay khi mở trang
+    tryPlay();
+
+    // 2) Nếu bị Chrome/Safari chặn, tự phát ngay lần chạm/bấm đầu tiên vào trang
+    ["click", "touchstart", "keydown"].forEach(ev =>
+      window.addEventListener(ev, onFirstInteract, { passive: true })
+    );
+
+    // 3) Nút loa góc dưới bên phải để người dùng chủ động tắt/bật
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (playing) {
         audio.pause();
-        playing = false;
-        btn.textContent = "🔇";
+        userPaused = true;
+        setUI(false);
+        removeAutoEvents();
+      } else {
+        userPaused = false;
+        audio.play().then(() => setUI(true)).catch(() => {});
       }
     });
   })();
