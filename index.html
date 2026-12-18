@@ -398,5 +398,60 @@ draw();
   requestAnimationFrame(frame);
 })();
 </script>
+  <!-- Nhạc nền & nút bật/tắt góc dưới bên phải -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="Download.mp4" type="video/mp4">
+</audio>
+
+<button id="musicBtn" aria-label="Bật/tắt nhạc" title="Bật/tắt nhạc">🔇</button>
+
+<style>
+  #musicBtn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9999;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(20, 20, 35, 0.72);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  #musicBtn:hover {
+    transform: scale(1.08);
+    background: rgba(40, 40, 65, 0.9);
+  }
+</style>
+
+<script>
+  (() => {
+    const audio = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    let playing = false;
+
+    btn.addEventListener("click", () => {
+      if (!playing) {
+        audio.play().then(() => {
+          playing = true;
+          btn.textContent = "🔊";
+        }).catch(() => {});
+      } else {
+        audio.pause();
+        playing = false;
+        btn.textContent = "🔇";
+      }
+    });
+  })();
+</script>
 </body>
 </html>
